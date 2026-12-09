@@ -3,9 +3,9 @@
   "objects": [
     {
       "name": "Bogatyr anatomical base MPFB",
-      "vertices": 53514,
-      "edges": 107024,
-      "triangles": 107024,
+      "vertices": 30941,
+      "edges": 61684,
+      "triangles": 61488,
       "materials": [
         "Neutral clay anatomical study",
         "Fitted training shorts"
@@ -39,6 +39,16 @@
       "triangles": 39952,
       "materials": [
         "Brown leather"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted steel forearm bracers",
+      "vertices": 5916,
+      "edges": 11824,
+      "triangles": 11824,
+      "materials": [
+        "Tempered dark steel"
       ],
       "armature": true
     },
@@ -1739,12 +1749,12 @@
     "Knee flexion test"
   ],
   "bones": 166,
-  "totalEdges": 330672,
+  "totalEdges": 297156,
   "edgeLimit": 600000,
   "exports": [
     {
       "file": "bogatyr-dressed.glb",
-      "bytes": 12289936,
+      "bytes": 11180932,
       "skinJoints": [
         166
       ],
@@ -1771,7 +1781,7 @@
     },
     {
       "file": "model.glb",
-      "bytes": 12289936,
+      "bytes": 11180932,
       "skinJoints": [
         166
       ],

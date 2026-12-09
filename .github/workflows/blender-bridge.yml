@@ -17,7 +17,7 @@ jobs:
       - name: Test queue and worker validation
         run: python3 -m unittest discover -s bridge/blender -p 'test_*.py'
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
       - name: Run real Blender export and render
         run: |
           mkdir -p .cache/blender-demo

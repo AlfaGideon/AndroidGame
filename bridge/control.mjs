@@ -1,0 +1,12 @@
+import {WebSocket} from 'ws';
+import {randomUUID} from 'node:crypto';
+import {validateCommand} from './protocol.mjs';
+const command=validateCommand({id:randomUUID(),...JSON.parse(process.argv[2]||'{"type":"status"}')});
+const url=process.env.BRIDGE_URL;
+if(!url||!process.env.BRIDGE_TOKEN) throw Error('Set BRIDGE_URL and BRIDGE_TOKEN');
+if(!url.startsWith('wss://')&&!/^ws:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(url)) throw Error('Use WSS outside localhost');
+const ws=new WebSocket(url);const timeout=setTimeout(()=>{console.error('Timed out waiting for device approval');ws.close();process.exitCode=1;},120000);
+ws.on('open',()=>ws.send(JSON.stringify({type:'hello',version:1,role:'controller',token:process.env.BRIDGE_TOKEN})));
+ws.on('message',d=>{const m=JSON.parse(d);console.log(m);if(m.type==='connected')ws.send(JSON.stringify(command));if(['result','rejected','error'].includes(m.type)){clearTimeout(timeout);ws.close();if(m.type!=='result'||m.error)process.exitCode=1;}});
+ws.on('error',e=>{console.error(e.message);process.exitCode=1;});
+ws.on('close',()=>clearTimeout(timeout));

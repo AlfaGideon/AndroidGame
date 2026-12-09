@@ -17,3 +17,6 @@ android/local.properties
 .idea/
 .DS_Store
 *.log
+
+# Local Blender runtime
+.cache/

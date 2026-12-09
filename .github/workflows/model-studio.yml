@@ -1,0 +1,48 @@
+name: Build Model Studio APK
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - 'src/model-studio/**'
+      - 'bridge/**'
+      - '.github/workflows/model-studio.yml'
+permissions:
+  contents: write
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - run: node --test bridge/*.test.mjs
+      - run: VITE_APP_MODE=models npm run build
+      - run: STUDIO_BUILD=1 npx cap sync android
+      - name: Set standalone app label
+        run: |
+          python - <<'PY'
+          p='android/app/src/main/res/values/strings.xml'
+          s=open(p).read().replace('Bastion Chronicles RPG','Бастион — Модели')
+          open(p,'w').write(s)
+          PY
+      - name: Build standalone APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug -PstudioBuild --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Bastion-Model-Studio-v1.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Model-Studio-APK
+          path: Bastion-Model-Studio-v1.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: model-studio-v1
+          name: 'Бастион — Мастерская моделей v1'
+          body: 'Отдельный просмотрщик GLB с подтверждаемыми командами через WSS-мост. Модели и сервер не включены. Инструкция: docs/MODEL_STUDIO.md.'
+          files: Bastion-Model-Studio-v1.apk

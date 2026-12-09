@@ -4,7 +4,7 @@ android {
     namespace "com.alfagideon.gamedevstudio"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.alfagideon.bastionchronicles"
+        applicationId project.hasProperty("studioBuild") ? "com.alfagideon.modelstudio" : "com.alfagideon.bastionchronicles"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 3

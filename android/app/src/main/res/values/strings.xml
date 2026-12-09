@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GameDev Agent Studio</string>
+    <string name="title_activity_main">GameDev Agent Studio</string>
+    <string name="package_name">com.alfagideon.gamedevstudio</string>
+    <string name="custom_url_scheme">com.alfagideon.gamedevstudio</string>
+</resources>

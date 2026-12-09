@@ -1,0 +1,60 @@
+name: Test and package Blender bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - 'bridge/blender/**'
+      - 'blender-jobs/**'
+      - '.github/workflows/blender-bridge.yml'
+permissions:
+  contents: write
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test queue and worker validation
+        run: python3 -m unittest discover -s bridge/blender -p 'test_*.py'
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender
+      - name: Run real Blender export and render
+        run: |
+          mkdir -p .cache/blender-demo
+          cp blender-jobs/scripts/demo-rigged-banner.py .cache/blender-demo/job.py
+          blender --background --factory-startup --disable-autoexec --python bridge/blender/runner.py -- "$PWD/.cache/blender-demo"
+      - name: Validate produced GLB and rig report
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,struct
+          p=pathlib.Path('.cache/blender-demo')
+          b=(p/'model.glb').read_bytes()
+          magic,version,length=struct.unpack_from('<III',b)
+          assert magic==0x46546c67 and version==2 and length==len(b)
+          n,t=struct.unpack_from('<II',b,12)
+          g=json.loads(b[20:20+n])
+          assert g.get('skins') and g.get('animations') and g.get('materials')
+          r=json.loads((p/'report.json').read_text())
+          assert r['bones']==5 and r['totalEdges']<=60000
+          assert (p/'preview.png').stat().st_size>1000
+          assert (p/'scene.blend').stat().st_size>1000
+          print(json.dumps(r,indent=2))
+          PY
+      - name: Package
+        run: |
+          zip -r blender-bridge-toolkit.zip bridge/blender docs/BLENDER_BRIDGE.md -x '*/__pycache__/*'
+          cd .cache/blender-demo && zip ../../blender-bridge-demo.zip model.glb scene.blend preview.png report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blender-bridge-and-demo
+          path: |
+            blender-bridge-toolkit.zip
+            blender-bridge-demo.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: blender-bridge-v1
+          name: 'Blender Bridge v1 — PC agent and rigged demo'
+          body: 'Consent-based GitHub job bridge. Read docs/BLENDER_BRIDGE.md before running. Demo is a rigged banner, NOT final bogatyr equipment. No PC is connected automatically.'
+          files: |
+            blender-bridge-toolkit.zip
+            blender-bridge-demo.zip

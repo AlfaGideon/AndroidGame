@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "demo-rigged-banner-v1",
+      "script": "blender-jobs/scripts/demo-rigged-banner.py",
+      "sha256": "60310a09cf8618acead8a5cb6488e8223c46dc1308ac3af8bf014117e15b7b55"
+    }
+  ]
+}

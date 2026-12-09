@@ -1,5 +1,5 @@
 """Runs inside Blender. Exports a scene snapshot plus review artifacts."""
-import bpy, json, math, pathlib, runpy, sys, traceback, os
+import bpy, json, math, pathlib, runpy, sys, traceback, os, struct
 from mathutils import Vector
 folder = pathlib.Path(sys.argv[sys.argv.index('--')+1]).resolve()
 try:
@@ -35,6 +35,21 @@ try:
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=24
     scene.world.color=(.16,.16,.16);scene.render.resolution_x=900;scene.render.resolution_y=900;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.filepath=str(folder/'preview.png');bpy.ops.render.render(write_still=True)
+    # Inspect actual binary exports, not merely Blender scene state.
+    report['exports']=[]
+    for exported in sorted(folder.glob('*.glb')):
+        raw=exported.read_bytes()
+        magic,version,length=struct.unpack_from('<III',raw)
+        if magic!=0x46546c67 or version!=2 or length!=len(raw):raise RuntimeError('Invalid GLB '+exported.name)
+        size,kind=struct.unpack_from('<II',raw,12)
+        if kind!=0x4e4f534a:raise RuntimeError('Missing JSON '+exported.name)
+        gltf=json.loads(raw[20:20+size])
+        primitives=[p for m in gltf.get('meshes',[]) for p in m.get('primitives',[])]
+        record={'file':exported.name,'bytes':len(raw),'skinJoints':[len(s.get('joints',[])) for s in gltf.get('skins',[])],'animations':[a.get('name','') for a in gltf.get('animations',[])],'allPrimitivesWeighted':all('JOINTS_0' in p.get('attributes',{}) and 'WEIGHTS_0' in p.get('attributes',{}) for p in primitives),'alphaModes':[m.get('alphaMode','OPAQUE') for m in gltf.get('materials',[])]}
+        report['exports'].append(record)
+        if exported.name.startswith('body-'):
+            if not primitives or not record['skinJoints'] or max(record['skinJoints'])<100 or not record['allPrimitivesWeighted'] or len(record['animations'])<3:raise RuntimeError('Incomplete anatomical GLB '+exported.name)
+            if exported.name=='body-fitting-guide.glb' and 'BLEND' not in record['alphaModes']:raise RuntimeError('Guide transparency missing')
     (folder/'report.json').write_text(json.dumps(report,indent=2))
     image=bpy.data.images.load(str(folder/'preview.png'));image.scale(512,512)
     scene.render.image_settings.file_format='JPEG';scene.render.image_settings.quality=85

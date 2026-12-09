@@ -69,6 +69,7 @@ jobs:
           r=json.loads((p/'report.json').read_text())
           assert 'error' not in r and r['totalEdges']<=int(os.environ['BLENDER_EDGE_LIMIT'])
           assert (p/'preview.png').stat().st_size>1000
+          assert r.get('exports'), 'Actual GLB audit missing'
           for item in p.glob('*.glb'):
               data=item.read_bytes();assert len(data)<=40*1024*1024
               assert struct.unpack_from('<I',data)[0]==0x46546c67

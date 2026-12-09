@@ -4,6 +4,11 @@ spec=importlib.util.spec_from_file_location('agent',path);agent=importlib.util.m
 class AgentTests(unittest.TestCase):
     def test_valid(self):
         self.assertTrue(agent.validate({'id':'job-1','script':'blender-jobs/scripts/job-1.py','sha256':'a'*64}))
+    def test_edge_limits(self):
+        base={'id':'test','script':'blender-jobs/scripts/test.py','sha256':'a'*64}
+        self.assertTrue(agent.validate({**base,'edgeLimit':600000}))
+        for value in [True,0,-1,1000001,'600000']:
+            with self.assertRaises(ValueError):agent.validate({**base,'edgeLimit':value})
     def test_paths_and_ids(self):
         for k,v in [('id','../escape'),('script','../../evil.py'),('script','blender-jobs/scripts/foo.py;exec'),('sha256','no')]:
             j={'id':'test','script':'blender-jobs/scripts/test.py','sha256':'a'*64};j[k]=v

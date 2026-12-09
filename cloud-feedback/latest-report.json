@@ -2122,6 +2122,206 @@
       "armature": true
     },
     {
+      "name": "Lamellar steel plate.140",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.141",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.142",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.143",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.144",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.145",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.146",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.147",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.148",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.149",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.150",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.151",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.152",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.153",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.154",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.155",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.156",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.157",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.158",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar steel plate.159",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
       "name": "Skirt plate",
       "vertices": 56,
       "edges": 108,
@@ -2766,5 +2966,5 @@
     "Bogatyr_Equipment_RigAction"
   ],
   "bones": 11,
-  "totalEdges": 47804
+  "totalEdges": 49964
 }

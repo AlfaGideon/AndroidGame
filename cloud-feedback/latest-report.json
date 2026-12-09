@@ -14,9 +14,9 @@
     },
     {
       "name": "Fitted mail tunic and sleeves",
-      "vertices": 21124,
-      "edges": 42248,
-      "triangles": 42248,
+      "vertices": 23172,
+      "edges": 46344,
+      "triangles": 46344,
       "materials": [
         "Riveted chainmail"
       ],
@@ -54,9 +54,9 @@
     },
     {
       "name": "Finger weighted leather gloves",
-      "vertices": 24384,
-      "edges": 48768,
-      "triangles": 48768,
+      "vertices": 25852,
+      "edges": 51696,
+      "triangles": 51696,
       "materials": [
         "Brown leather"
       ],
@@ -74,11 +74,51 @@
     },
     {
       "name": "Short fitted beard",
-      "vertices": 9320,
-      "edges": 18640,
-      "triangles": 18640,
+      "vertices": 1452,
+      "edges": 2896,
+      "triangles": 2896,
       "materials": [
         "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Beard fine fibers",
+      "vertices": 2370,
+      "edges": 2370,
+      "triangles": 790,
+      "materials": [
+        "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted moustache",
+      "vertices": 2308,
+      "edges": 4616,
+      "triangles": 4616,
+      "materials": [
+        "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Leather outsole.L",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Dark seams"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Leather outsole.R",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Dark seams"
       ],
       "armature": true
     },
@@ -1749,12 +1789,12 @@
     "Knee flexion test"
   ],
   "bones": 166,
-  "totalEdges": 297156,
+  "totalEdges": 295638,
   "edgeLimit": 600000,
   "exports": [
     {
       "file": "bogatyr-dressed.glb",
-      "bytes": 11180932,
+      "bytes": 11205164,
       "skinJoints": [
         166
       ],
@@ -1781,7 +1821,7 @@
     },
     {
       "file": "model.glb",
-      "bytes": 11180932,
+      "bytes": 11205164,
       "skinJoints": [
         166
       ],

@@ -1,5 +1,5 @@
 """Runs inside Blender. Exports a scene snapshot plus review artifacts."""
-import bpy, json, math, pathlib, runpy, sys, traceback
+import bpy, json, math, pathlib, runpy, sys, traceback, os
 from mathutils import Vector
 folder = pathlib.Path(sys.argv[sys.argv.index('--')+1]).resolve()
 try:
@@ -17,7 +17,10 @@ try:
         ev.to_mesh_clear()
     report['bones']=sum(len(o.data.bones) for o in bpy.context.scene.objects if o.type=='ARMATURE')
     report['totalEdges']=sum(x['edges'] for x in report['objects'])
-    if report['totalEdges'] > 60000: raise RuntimeError('Scene exceeds 60000 evaluated edges')
+    limit=int(os.environ.get('BLENDER_EDGE_LIMIT','60000'))
+    if not 1000<=limit<=1000000: raise RuntimeError('Invalid edge limit')
+    report['edgeLimit']=limit
+    if report['totalEdges'] > limit: raise RuntimeError(f'Scene exceeds {limit} evaluated edges')
     # Save/export only model, not review lights/camera.
     bpy.ops.wm.save_as_mainfile(filepath=str(folder/'scene.blend'))
     bpy.ops.export_scene.gltf(filepath=str(folder/'model.glb'), export_format='GLB', export_animations=True)

@@ -15,6 +15,12 @@
       "id": "bogatyr-equipment-v2",
       "script": "blender-jobs/scripts/bogatyr-equipment-v2.py",
       "sha256": "a572b3a844d4f8594bd3664e90415fbc330ad1447008ecd09dd309e14f96efe2"
+    },
+    {
+      "id": "bogatyr-mpfb-body-v1",
+      "script": "blender-jobs/scripts/bogatyr-mpfb-body-v1.py",
+      "sha256": "5f823d7d8c0ef9c269d1c7f966c42b50ae50e5cd7afb4325c2d43da31aca96e7",
+      "edgeLimit": 600000
     }
   ]
 }

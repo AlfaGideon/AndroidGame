@@ -20,6 +20,8 @@ def validate(job):
         raise ValueError('Invalid script path')
     if not re.fullmatch('[a-f0-9]{64}', job.get('sha256', '')):
         raise ValueError('Invalid SHA256')
+    if type(job.get('edgeLimit',60000)) is not int or not 1000 <= job.get('edgeLimit',60000) <= 1000000:
+        raise ValueError('Invalid edge limit')
     return job
 
 def main():
@@ -68,7 +70,7 @@ def main():
                 try:
                     with (folder / 'blender.log').open('w') as log:
                         # No shell expansion. New factory scene; .blend autorun disabled.
-                        run([str(pathlib.Path(a.blender).resolve()), '--background', '--factory-startup', '--disable-autoexec', '--python', str(folder/'runner.py'), '--', str(folder)], cwd=folder, stdout=log, stderr=subprocess.STDOUT, timeout=a.timeout)
+                        run([str(pathlib.Path(a.blender).resolve()), '--background', '--factory-startup', '--disable-autoexec', '--python', str(folder/'runner.py'), '--', str(folder)], cwd=folder, env={**os.environ,'BLENDER_EDGE_LIMIT':str(job.get('edgeLimit',60000))}, stdout=log, stderr=subprocess.STDOUT, timeout=a.timeout)
                     status = 'success'
                 except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
                     status = 'failed'; print('Blender failed/timed out:', e)

@@ -35,22 +35,39 @@ jobs:
           assert len(script)<=262144 and hashlib.sha256(script).hexdigest()==job['sha256']
           out=pathlib.Path('.cache/cloud-output');out.mkdir(parents=True)
           (out/'job.py').write_bytes(script)
-          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('JOB_ID='+job['id']+'\n')
+          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('JOB_ID='+job['id']+'\n');f.write('BLENDER_EDGE_LIMIT='+str(job.get('edgeLimit',60000))+'\n')
           PY
       - run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+      - name: Fetch pinned MPFB source for anatomical jobs
+        if: startsWith(env.JOB_ID, 'bogatyr-mpfb-')
+        uses: actions/checkout@v4
+        with:
+          repository: makehumancommunity/mpfb2
+          ref: 3dd4b202ab5c2f1ac47e391d89302e0258ca3803
+          path: .cache/mpfb-source
+          persist-credentials: false
       - name: Blender export and CPU render
-        run: blender --background --factory-startup --disable-autoexec --python bridge/blender/runner.py -- "$PWD/.cache/cloud-output"
+        env:
+          MPFB_SOURCE: ${{ github.workspace }}/.cache/mpfb-source
+        run: |
+          python3 - <<'PY'
+          import subprocess,pathlib,sys
+          result=subprocess.run(['blender','--background','--factory-startup','--disable-autoexec','--python','bridge/blender/runner.py','--',str(pathlib.Path('.cache/cloud-output').resolve())],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          print(result.stdout)
+          if result.returncode:print('::error::'+result.stdout[-6000:].replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          sys.exit(result.returncode)
+          PY
       - name: Validate output
         run: |
           python3 - <<'PY'
-          import json,pathlib,struct
+          import json,pathlib,struct,os
           p=pathlib.Path('.cache/cloud-output')
           b=(p/'model.glb').read_bytes()
           assert len(b)<=40*1024*1024
           magic,version,length=struct.unpack_from('<III',b)
           assert magic==0x46546c67 and version==2 and length==len(b)
           r=json.loads((p/'report.json').read_text())
-          assert 'error' not in r and r['totalEdges']<=60000
+          assert 'error' not in r and r['totalEdges']<=int(os.environ['BLENDER_EDGE_LIMIT'])
           assert (p/'preview.png').stat().st_size>1000
           for item in p.glob('*.glb'):
               data=item.read_bytes();assert len(data)<=40*1024*1024
@@ -64,18 +81,20 @@ jobs:
             .cache/cloud-output/*.glb
             .cache/cloud-output/preview.png
             .cache/cloud-output/report.json
+            .cache/cloud-output/provenance.json
             .cache/cloud-output/scene.blend
           include-hidden-files: true
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: blender-cloud-${{ env.JOB_ID }}
           name: 'Cloud Blender — ${{ env.JOB_ID }}'
-          body: 'Blender equipment prototype, not final art. Individual GLBs share an attachment rig and cloth animation. Report, render and editable Blender source attached.'
+          body: 'Blender work-in-progress. See provenance.json for generator and scope where present. GLBs, render, geometry report and editable Blender source attached. Not final character art.'
           files: |
             .cache/cloud-output/*.glb
             .cache/cloud-output/scene.blend
             .cache/cloud-output/preview.png
             .cache/cloud-output/report.json
+            .cache/cloud-output/provenance.json
       - name: Publish small review feedback to current branch
         env:
           GH_TOKEN: ${{ github.token }}

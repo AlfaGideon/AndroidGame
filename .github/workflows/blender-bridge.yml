@@ -22,7 +22,16 @@ jobs:
         run: |
           mkdir -p .cache/blender-demo
           cp blender-jobs/scripts/demo-rigged-banner.py .cache/blender-demo/job.py
-          blender --background --factory-startup --disable-autoexec --python bridge/blender/runner.py -- "$PWD/.cache/blender-demo"
+          python3 - <<'PYCODE'
+          import subprocess,pathlib,json,sys
+          folder=pathlib.Path('.cache/blender-demo').resolve()
+          result=subprocess.run(['blender','--background','--factory-startup','--disable-autoexec','--python','bridge/blender/runner.py','--',str(folder)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          print(result.stdout)
+          if result.returncode:
+              error=result.stdout[-5000:].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+              print('::error::'+error)
+          sys.exit(result.returncode)
+          PYCODE
       - name: Validate produced GLB and rig report
         run: |
           python3 - <<'PY'

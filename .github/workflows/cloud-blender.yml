@@ -5,11 +5,12 @@ on:
       job_id:
         description: 'Reviewed queue job ID'
         required: true
-        default: bogatyr-equipment-v1
+        default: bogatyr-equipment-v2
   push:
     branches: ['**']
     paths:
       - '.github/workflows/cloud-blender.yml'
+      - 'blender-jobs/queue.json'
 permissions:
   contents: write
 jobs:
@@ -20,14 +21,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Resolve reviewed job and verify hash
         env:
-          JOB_ID: ${{ inputs.job_id || 'bogatyr-equipment-v1' }}
+          JOB_ID: ${{ inputs.job_id }}
         run: |
           python3 - <<'PY'
           import sys,json,hashlib,pathlib,os
           sys.path.insert(0,'bridge/blender')
           from agent import validate
           queue=json.loads(pathlib.Path('blender-jobs/queue.json').read_text())
-          job=next(j for j in queue['jobs'] if j['id']==os.environ['JOB_ID'])
+          requested=os.environ.get('JOB_ID') or queue['jobs'][-1]['id']
+          job=next(j for j in queue['jobs'] if j['id']==requested)
           validate(job)
           script=pathlib.Path(job['script']).read_bytes()
           assert len(script)<=262144 and hashlib.sha256(script).hexdigest()==job['sha256']

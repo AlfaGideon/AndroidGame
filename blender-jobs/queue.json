@@ -33,6 +33,12 @@
       "script": "blender-jobs/scripts/bogatyr-mpfb-dressed-v2.py",
       "sha256": "cd9375b66a40542de760aee7fdeb7dea97c16635823075aab2bca03d6054a3ce",
       "edgeLimit": 600000
+    },
+    {
+      "id": "bogatyr-mpfb-dressed-v3",
+      "script": "blender-jobs/scripts/bogatyr-mpfb-dressed-v3.py",
+      "sha256": "2638caa50dc1a8bb5981f54763788e35e4c1de0e9be245def37eb624aace4c28",
+      "edgeLimit": 600000
     }
   ]
 }

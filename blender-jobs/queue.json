@@ -10,6 +10,11 @@
       "id": "bogatyr-equipment-v1",
       "script": "blender-jobs/scripts/bogatyr-equipment-v1.py",
       "sha256": "e506759ad5766bcb5b15ed4f620d88110476e80938b7d478910d18b7c57e122b"
+    },
+    {
+      "id": "bogatyr-equipment-v2",
+      "script": "blender-jobs/scripts/bogatyr-equipment-v2.py",
+      "sha256": "a572b3a844d4f8594bd3664e90415fbc330ad1447008ecd09dd309e14f96efe2"
     }
   ]
 }

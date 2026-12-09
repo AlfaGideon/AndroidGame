@@ -20,5 +20,75 @@
   ],
   "bones": 163,
   "totalEdges": 428096,
-  "edgeLimit": 600000
+  "edgeLimit": 600000,
+  "exports": [
+    {
+      "file": "body-detail.glb",
+      "bytes": 16579848,
+      "skinJoints": [
+        163
+      ],
+      "animations": [
+        "Elbow flexion test",
+        "Finger grip test",
+        "Knee flexion test"
+      ],
+      "allPrimitivesWeighted": true,
+      "alphaModes": [
+        "OPAQUE",
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "body-fitting-guide.glb",
+      "bytes": 3844112,
+      "skinJoints": [
+        163
+      ],
+      "animations": [
+        "Elbow flexion test",
+        "Finger grip test",
+        "Knee flexion test"
+      ],
+      "allPrimitivesWeighted": true,
+      "alphaModes": [
+        "BLEND",
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "body-mobile.glb",
+      "bytes": 3844076,
+      "skinJoints": [
+        163
+      ],
+      "animations": [
+        "Elbow flexion test",
+        "Finger grip test",
+        "Knee flexion test"
+      ],
+      "allPrimitivesWeighted": true,
+      "alphaModes": [
+        "OPAQUE",
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "model.glb",
+      "bytes": 16579848,
+      "skinJoints": [
+        163
+      ],
+      "animations": [
+        "Elbow flexion test",
+        "Finger grip test",
+        "Knee flexion test"
+      ],
+      "allPrimitivesWeighted": true,
+      "alphaModes": [
+        "OPAQUE",
+        "OPAQUE"
+      ]
+    }
+  ]
 }

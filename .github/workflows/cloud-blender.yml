@@ -1,0 +1,73 @@
+name: Cloud Blender — phone-only jobs
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: 'Reviewed queue job ID'
+        required: true
+        default: demo-rigged-banner-v1
+  push:
+    branches: ['**']
+    paths:
+      - '.github/workflows/cloud-blender.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve reviewed job and verify hash
+        env:
+          JOB_ID: ${{ inputs.job_id || 'demo-rigged-banner-v1' }}
+        run: |
+          python3 - <<'PY'
+          import sys,json,hashlib,pathlib,os
+          sys.path.insert(0,'bridge/blender')
+          from agent import validate
+          queue=json.loads(pathlib.Path('blender-jobs/queue.json').read_text())
+          job=next(j for j in queue['jobs'] if j['id']==os.environ['JOB_ID'])
+          validate(job)
+          script=pathlib.Path(job['script']).read_bytes()
+          assert len(script)<=262144 and hashlib.sha256(script).hexdigest()==job['sha256']
+          out=pathlib.Path('.cache/cloud-output');out.mkdir(parents=True)
+          (out/'job.py').write_bytes(script)
+          with open(os.environ['GITHUB_ENV'],'a') as f:f.write('JOB_ID='+job['id']+'\n')
+          PY
+      - run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+      - name: Blender export and CPU render
+        run: blender --background --factory-startup --disable-autoexec --python bridge/blender/runner.py -- "$PWD/.cache/cloud-output"
+      - name: Validate output
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,struct
+          p=pathlib.Path('.cache/cloud-output')
+          b=(p/'model.glb').read_bytes()
+          assert len(b)<=40*1024*1024
+          magic,version,length=struct.unpack_from('<III',b)
+          assert magic==0x46546c67 and version==2 and length==len(b)
+          r=json.loads((p/'report.json').read_text())
+          assert 'error' not in r and r['totalEdges']<=60000
+          assert (p/'preview.png').stat().st_size>1000
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-blender-output
+          path: |
+            .cache/cloud-output/model.glb
+            .cache/cloud-output/preview.png
+            .cache/cloud-output/report.json
+            .cache/cloud-output/scene.blend
+          include-hidden-files: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: blender-cloud-${{ env.JOB_ID }}
+          name: 'Cloud Blender — ${{ env.JOB_ID }}'
+          body: 'Rendered/exported in GitHub Actions. Demo banner is a pipeline test, not finished bogatyr equipment. Report and Blender source attached.'
+          files: |
+            .cache/cloud-output/model.glb
+            .cache/cloud-output/scene.blend
+            .cache/cloud-output/preview.png
+            .cache/cloud-output/report.json

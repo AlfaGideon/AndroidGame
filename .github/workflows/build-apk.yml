@@ -43,25 +43,27 @@ jobs:
       - name: Rename APK for easy installation
         run: |
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/GameDev-Agent-Studio-v1.0.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/GameDev-Agent-Studio-v2.0-PRO.apk
           ls -lh apk-output/
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GameDev-Agent-Studio-APK
-          path: apk-output/GameDev-Agent-Studio-v1.0.apk
+          name: GameDev-Agent-Studio-PRO-APK
+          path: apk-output/GameDev-Agent-Studio-v2.0-PRO.apk
           if-no-files-found: error
 
       - name: Publish GitHub Release with direct APK link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: planner-apk-v1.0
-          name: "GameDev Agent Studio APK v1.0 (Мобильный Планировщик Игр)"
+          tag_name: planner-apk-v2.0
+          name: "GameDev Agent Studio v2.0 PRO APK (Мульти-жанровый конструктор игр)"
           body: |
-            Готовый установочный Android APK-файл с вшитыми геймдев-агентами (`gamestudio-subagents` + `codex-gamestudio-skill`) для планирования мобильной игры и генерации `GAME_PLAN.md`.
-            Скачайте `GameDev-Agent-Studio-v1.0.apk` ниже и установите на Android-смартфон.
-          files: apk-output/GameDev-Agent-Studio-v1.0.apk
+            Обновлённый модульный мульти-жанровый планировщик мобильных игр v2.0 PRO:
+            - Свободное смешивание 1–6+ жанров из полного каталога (29+ жанров по 8 категориям: Idle RPG, Action RPG, Тактика, 4X/База, Tower Defense, Auto-Battler, Рогалики, Карточные/Кубиковые, Выживание и Крафт, Симуляторы, Шутеры, Пазлы, Физика + ввод любых своих поджанров).
+            - Более 110+ выбираемых модулей (Сеттинги, Камера, Управление, Боёвка и Стихии, Прокачка, Классы, Шмот, Престиж, Цитадель, Лут с гарантом, Арт, Звук, UI/UX и Джус) с возможностью добавлять свои варианты в каждый блок.
+            - Автоматическая сборка полного `GAME_PLAN.md` для последующей генерации игры в APK.
+          files: apk-output/GameDev-Agent-Studio-v2.0-PRO.apk
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

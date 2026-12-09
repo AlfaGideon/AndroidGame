@@ -1,109 +1,82 @@
-export type GenreId =
-  | 'backpack_roguelite'
-  | 'hybrid_block_puzzle'
-  | 'arena_survivor'
-  | 'merge_tycoon'
-  | 'sort_spatial_puzzle'
-  | 'idle_tower_defense';
+export interface CatalogItem {
+  id: string;
+  title: string;
+  desc: string;
+  category: string;
+  tags?: string[];
+  complexity?: 1 | 2 | 3; // 1 = light, 2 = medium, 3 = heavy
+  popularityScore?: number; // 1-10
+}
 
-export type VisualStyleId =
-  | 'clean_2d_vector'
-  | 'juicy_cartoon'
-  | 'cozy_pastel'
-  | 'neon_cyber_arcade'
-  | 'stylized_pixel';
+export interface GenreItem extends CatalogItem {
+  marketNote2026: string;
+  synergyHints: string[];
+}
 
-export type TechStackId =
-  | 'ts_canvas_capacitor'
-  | 'ts_phaser_capacitor'
-  | 'godot_4_mobile';
+export interface CustomBlockNote {
+  sectionId: string;
+  customItems: string[];
+  notes: string;
+}
 
-export type MonetizationId =
-  | 'ethical_hybrid'
-  | 'rewarded_ads_only'
-  | 'premium_no_ads'
-  | 'pure_free_hobby';
-
-export interface GamePlanState {
-  // Phase 1: Market Analyst & Concept
+export interface GamePlanStateV2 {
+  // Meta identity
   projectName: string;
   tagline: string;
-  genreId: GenreId;
-  customTwist: string;
-  targetAudience: string;
-  orientation: 'portrait' | 'landscape';
-  sessionMinutes: number;
+  elevatorPitch: string;
+  inspirationGames: string;
 
-  // Phase 2: Sr Game Designer (MDA, Pillars & Core Loops)
-  targetEmotion: string;
-  pillars: string[];
-  antiPillars: string[];
-  microLoop: string;
-  sessionLoop: string;
-  metaLoop: string;
-  selectedMechanics: string[];
+  // 1. Multi-Genre Blender (Select 1 to 6+ genres, primary + hybrid mix)
+  selectedGenreIds: string[];
+  primaryGenreId: string;
+  customGenres: string[];
+  genreBlendFormulaNote: string;
 
-  // Phase 3: Economy & Balance (Data Scientist / Economy Designer)
-  monetizationId: MonetizationId;
-  primaryCurrency: string;
-  metaCurrency: string;
-  startingWaveOrLevelCount: number;
-  difficultyCurve: 'relaxed' | 'balanced' | 'challenging';
-  metaUpgrades: string[];
+  // 2. World, Setting, Narrative & Tone (Multi-select)
+  selectedSettingIds: string[];
+  selectedNarrativeIds: string[];
+  customSettings: string[];
 
-  // Phase 4: Mobile UI/UX & Game Feel (UI/UX Agent + Game Feel Dev)
-  visualStyleId: VisualStyleId;
-  colorPalette: string;
-  oneHandThumbZone: boolean;
-  maxHudElements: number;
-  minTouchTargetDp: number;
-  juiceFeatures: string[];
-  onboardingRule: string;
+  // 3. Camera, Dimension, Orientation & Controls (Multi-select)
+  dimensionMode: '2d' | '2.5d_isometric' | '3d_lowpoly' | '3d_stylized' | 'text_ui_cards';
+  orientation: 'portrait' | 'landscape' | 'auto_universal';
+  sessionLengthMin: number;
+  selectedCameraIds: string[];
+  selectedControlIds: string[];
+  customControls: string[];
 
-  // Phase 5: Technical Architecture & Slices (Game Architect + Producer)
-  techStackId: TechStackId;
-  offlineFirst: boolean;
-  autoSaveOnPause: boolean;
-  targetFps: number;
-  soundMode: 'procedural_web_audio' | 'mixed_sfx' | 'minimal_ui_sfx';
-  slicePriorities: string[];
-  extraNotesForCoderAgent: string;
-}
+  // 4. Core Gameplay Systems & Mechanics Matrix (Deep Multi-select across 7 sub-domains)
+  selectedCoreMechanicIds: string[];
+  selectedCombatMechanicIds: string[];
+  selectedProgressionIds: string[];
+  selectedMetaSystemIds: string[];
+  selectedWorldStructureIds: string[];
+  selectedAiEnemyIds: string[];
+  selectedSocialModeIds: string[];
+  customMechanics: string[];
 
-export interface AgentProfile {
-  id: string;
-  name: string;
-  roleRu: string;
-  sourceRepo: string;
-  badgeColor: string;
-  iconName: string;
-  summaryRu: string;
-  systemPromptRu: string;
-  checklistRu: string[];
-}
+  // 5. Economy, Resources, Loot & Monetization (Multi-select)
+  selectedCurrencyTypes: string[];
+  selectedLootSystemIds: string[];
+  selectedMonetizationIds: string[];
+  difficultyProfile: 'cozy_relaxed' | 'adaptive_flow' | 'tactical_midcore' | 'hardcore_roguelike';
+  startingContentScale: number; // e.g. waves/chapters/biomes count
+  customEconomyItems: string[];
 
-export interface GenrePreset {
-  id: GenreId;
-  titleRu: string;
-  subtitleRu: string;
-  verdict: 'GO' | 'HOT GO' | 'NICHE GO';
-  opportunityScore: number;
-  revenueTrend2026: string;
-  benchmarkGames: string[];
-  whyPlayersLoveIt: string;
-  whyBuildableToday: string;
-  defaultProjectName: string;
-  defaultTagline: string;
-  defaultTwist: string;
-  defaultEmotion: string;
-  defaultPillars: string[];
-  defaultAntiPillars: string[];
-  defaultMicroLoop: string;
-  defaultSessionLoop: string;
-  defaultMetaLoop: string;
-  recommendedMechanics: string[];
-  recommendedMetaUpgrades: string[];
-  recommendedPalette: string;
+  // 6. Art Style, Audio, UI/UX & Game Feel Juice (Multi-select)
+  selectedArtStyleIds: string[];
+  selectedAudioIds: string[];
+  selectedUiUxRuleIds: string[];
+  selectedJuiceIds: string[];
+  colorPaletteNote: string;
+  customVisualAudioItems: string[];
+
+  // 7. Tech Architecture, Engine, Save, Optimization & Delivery Slices (Multi-select)
+  targetTechStackId: string;
+  selectedTechFeatureIds: string[];
+  selectedQaGateIds: string[];
+  targetFps: 30 | 60 | 120;
+  extraInstructionsForBuilder: string;
 }
 
 export interface AISettings {
@@ -120,4 +93,23 @@ export interface ChatMessage {
   text: string;
   timestamp: string;
   isOfflineAdvisor?: boolean;
+}
+
+export interface AgentProfile {
+  id: string;
+  name: string;
+  roleRu: string;
+  sourceRepo: string;
+  badgeColor: string;
+  iconName: string;
+  summaryRu: string;
+  systemPromptRu: string;
+  checklistRu: string[];
+}
+
+export interface SavedPresetSlot {
+  id: string;
+  name: string;
+  updatedAt: string;
+  state: GamePlanStateV2;
 }

@@ -80,7 +80,7 @@ jobs:
           name: cloud-blender-output
           path: |
             .cache/cloud-output/*.glb
-            .cache/cloud-output/preview.png
+            .cache/cloud-output/*.png
             .cache/cloud-output/report.json
             .cache/cloud-output/provenance.json
             .cache/cloud-output/scene.blend
@@ -93,7 +93,7 @@ jobs:
           files: |
             .cache/cloud-output/*.glb
             .cache/cloud-output/scene.blend
-            .cache/cloud-output/preview.png
+            .cache/cloud-output/*.png
             .cache/cloud-output/report.json
             .cache/cloud-output/provenance.json
       - name: Publish small review feedback to current branch
@@ -104,8 +104,10 @@ jobs:
         run: |
           python3 - <<'PY'
           import base64,json,os,pathlib,subprocess
-          for source,target in [('feedback.jpg','cloud-feedback/latest-preview.jpg'),('report.json','cloud-feedback/latest-report.json')]:
-              data=pathlib.Path('.cache/cloud-output',source).read_bytes()
+          for source,target in [('feedback.jpg','cloud-feedback/latest-preview.jpg'),('report.json','cloud-feedback/latest-report.json'),('face-feedback.jpg','cloud-feedback/latest-face.jpg')]:
+              path=pathlib.Path('.cache/cloud-output',source)
+              if not path.exists():continue
+              data=path.read_bytes()
               assert len(data)<500000
               endpoint='repos/'+os.environ['FEEDBACK_REPO']+'/contents/'+target
               old=subprocess.run(['gh','api',endpoint,'-X','GET','-f','ref='+os.environ['FEEDBACK_BRANCH']],capture_output=True,text=True)

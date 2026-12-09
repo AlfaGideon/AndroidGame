@@ -54,5 +54,13 @@ try:
     image=bpy.data.images.load(str(folder/'preview.png'));image.scale(512,512)
     scene.render.image_settings.file_format='JPEG';scene.render.image_settings.quality=85
     image.save_render(str(folder/'feedback.jpg'),scene=scene)
+    # A separate portrait makes face and helmet defects visible in review.
+    humanrig=next((o for o in scene.objects if o.type=='ARMATURE' and 'eye.L' in o.data.bones and 'eye.R' in o.data.bones),None)
+    if humanrig:
+        eye=humanrig.matrix_world @ ((humanrig.data.bones['eye.L'].head_local+humanrig.data.bones['eye.R'].head_local)/2)
+        target=eye+Vector((0,0,-.02));camera.location=target+Vector((.12,-1,.04));camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler();camdata.ortho_scale=.43
+        scene.render.image_settings.file_format='PNG';scene.render.filepath=str(folder/'face.png');bpy.ops.render.render(write_still=True)
+        image=bpy.data.images.load(str(folder/'face.png'));image.scale(512,512);scene.render.image_settings.file_format='JPEG';image.save_render(str(folder/'face-feedback.jpg'),scene=scene)
+
 except Exception:
     (folder/'report.json').write_text(json.dumps({'error':traceback.format_exc()},indent=2));traceback.print_exc();sys.exit(1)

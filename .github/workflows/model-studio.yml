@@ -35,14 +35,14 @@ jobs:
           PY
       - name: Build standalone APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug -PstudioBuild --no-daemon
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Bastion-Model-Studio-v1.1.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Bastion-Model-Studio-v1.2.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Model-Studio-APK
-          path: Bastion-Model-Studio-v1.1.apk
+          path: Bastion-Model-Studio-v1.2.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: model-studio-v1.1
-          name: 'Бастион — Мастерская моделей v1.1'
+          tag_name: model-studio-v1.2
+          name: 'Бастион — Мастерская моделей v1.2'
           body: 'Просмотрщик GLB с облачным каталогом Blender. ПК, домен и сервер не нужны для облачного режима. Инструкция: docs/CLOUD_BLENDER.md.'
-          files: Bastion-Model-Studio-v1.1.apk
+          files: Bastion-Model-Studio-v1.2.apk

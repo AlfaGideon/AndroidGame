@@ -33,5 +33,8 @@ try:
     scene.world.color=(.16,.16,.16);scene.render.resolution_x=900;scene.render.resolution_y=900;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.filepath=str(folder/'preview.png');bpy.ops.render.render(write_still=True)
     (folder/'report.json').write_text(json.dumps(report,indent=2))
+    image=bpy.data.images.load(str(folder/'preview.png'));image.scale(512,512)
+    scene.render.image_settings.file_format='JPEG';scene.render.image_settings.quality=85
+    image.save_render(str(folder/'feedback.jpg'),scene=scene)
 except Exception:
     (folder/'report.json').write_text(json.dumps({'error':traceback.format_exc()},indent=2));traceback.print_exc();sys.exit(1)

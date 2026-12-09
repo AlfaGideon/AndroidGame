@@ -5,7 +5,7 @@ export async function catalog():Promise<CloudModel[]>{
  const response=await fetch(RELEASES,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(20000)});
  if(!response.ok)throw Error(`GitHub HTTP ${response.status}. Возможно, исчерпан лимит; повторите позже.`);
  const releases=await response.json();if(!Array.isArray(releases))throw Error('Некорректный каталог');
- return releases.filter(r=>typeof r.tag_name==='string'&&r.tag_name.startsWith('blender-cloud-')).flatMap(r=>(r.assets||[]).filter((a:any)=>a.name==='model.glb'&&a.size<=40*1024*1024).map((a:any)=>({name:r.name||r.tag_name,url:a.browser_download_url,size:a.size,date:r.published_at,page:r.html_url})));
+ return releases.filter(r=>typeof r.tag_name==='string'&&r.tag_name.startsWith('blender-cloud-')).flatMap(r=>(r.assets||[]).filter((a:any)=>typeof a.name==='string'&&a.name.endsWith('.glb')&&a.size<=40*1024*1024).map((a:any)=>({name:(r.name||r.tag_name)+' / '+a.name,url:a.browser_download_url,size:a.size,date:r.published_at,page:r.html_url})));
 }
 export async function downloadModel(item:CloudModel):Promise<ArrayBuffer>{
  if(!item.url.startsWith('https://github.com/AlfaGideon/AndroidGame/releases/download/blender-cloud-'))throw Error('Неизвестный источник модели');

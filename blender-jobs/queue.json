@@ -5,6 +5,11 @@
       "id": "demo-rigged-banner-v1",
       "script": "blender-jobs/scripts/demo-rigged-banner.py",
       "sha256": "60310a09cf8618acead8a5cb6488e8223c46dc1308ac3af8bf014117e15b7b55"
+    },
+    {
+      "id": "bogatyr-equipment-v1",
+      "script": "blender-jobs/scripts/bogatyr-equipment-v1.py",
+      "sha256": "e506759ad5766bcb5b15ed4f620d88110476e80938b7d478910d18b7c57e122b"
     }
   ]
 }

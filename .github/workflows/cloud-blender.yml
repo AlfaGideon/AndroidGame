@@ -5,7 +5,7 @@ on:
       job_id:
         description: 'Reviewed queue job ID'
         required: true
-        default: demo-rigged-banner-v1
+        default: bogatyr-equipment-v1
   push:
     branches: ['**']
     paths:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Resolve reviewed job and verify hash
         env:
-          JOB_ID: ${{ inputs.job_id || 'demo-rigged-banner-v1' }}
+          JOB_ID: ${{ inputs.job_id || 'bogatyr-equipment-v1' }}
         run: |
           python3 - <<'PY'
           import sys,json,hashlib,pathlib,os
@@ -50,13 +50,16 @@ jobs:
           r=json.loads((p/'report.json').read_text())
           assert 'error' not in r and r['totalEdges']<=60000
           assert (p/'preview.png').stat().st_size>1000
+          for item in p.glob('*.glb'):
+              data=item.read_bytes();assert len(data)<=40*1024*1024
+              assert struct.unpack_from('<I',data)[0]==0x46546c67
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cloud-blender-output
           path: |
-            .cache/cloud-output/model.glb
+            .cache/cloud-output/*.glb
             .cache/cloud-output/preview.png
             .cache/cloud-output/report.json
             .cache/cloud-output/scene.blend
@@ -65,9 +68,26 @@ jobs:
         with:
           tag_name: blender-cloud-${{ env.JOB_ID }}
           name: 'Cloud Blender — ${{ env.JOB_ID }}'
-          body: 'Rendered/exported in GitHub Actions. Demo banner is a pipeline test, not finished bogatyr equipment. Report and Blender source attached.'
+          body: 'Blender equipment prototype, not final art. Individual GLBs share an attachment rig and cloth animation. Report, render and editable Blender source attached.'
           files: |
-            .cache/cloud-output/model.glb
+            .cache/cloud-output/*.glb
             .cache/cloud-output/scene.blend
             .cache/cloud-output/preview.png
             .cache/cloud-output/report.json
+      - name: Publish small review feedback to current branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FEEDBACK_BRANCH: ${{ github.ref_name }}
+          FEEDBACK_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          for source,target in [('feedback.jpg','cloud-feedback/latest-preview.jpg'),('report.json','cloud-feedback/latest-report.json')]:
+              data=pathlib.Path('.cache/cloud-output',source).read_bytes()
+              assert len(data)<500000
+              endpoint='repos/'+os.environ['FEEDBACK_REPO']+'/contents/'+target
+              old=subprocess.run(['gh','api',endpoint,'-X','GET','-f','ref='+os.environ['FEEDBACK_BRANCH']],capture_output=True,text=True)
+              body={'message':'[model-studio] Cloud Blender review feedback '+os.environ['JOB_ID'],'branch':os.environ['FEEDBACK_BRANCH'],'content':base64.b64encode(data).decode()}
+              if old.returncode==0:body['sha']=json.loads(old.stdout)['sha']
+              subprocess.run(['gh','api',endpoint,'-X','PUT','--input','-'],input=json.dumps(body),text=True,check=True,stdout=subprocess.DEVNULL)
+          PY

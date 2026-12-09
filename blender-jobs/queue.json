@@ -19,7 +19,7 @@
     {
       "id": "bogatyr-mpfb-body-v1",
       "script": "blender-jobs/scripts/bogatyr-mpfb-body-v1.py",
-      "sha256": "5f823d7d8c0ef9c269d1c7f966c42b50ae50e5cd7afb4325c2d43da31aca96e7",
+      "sha256": "d0b5b3863f1079925cfa821d130ee32f677e0b0cacfe2d2b026c25500b62ca4c",
       "edgeLimit": 600000
     }
   ]

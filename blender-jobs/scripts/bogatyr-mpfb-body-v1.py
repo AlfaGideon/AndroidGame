@@ -2,14 +2,14 @@
 import bpy, sys, os, pathlib, math, json
 OUT=pathlib.Path(sys.argv[sys.argv.index('--')+1]).resolve()
 source=pathlib.Path(os.environ['MPFB_SOURCE']).resolve()
-sys.path.insert(0,str(source/'src'))
-import mpfb
-# Register source addon in a factory-startup background Blender.
-if 'mpfb' not in bpy.context.preferences.addons:
- bpy.context.preferences.addons.new().module='mpfb'
-mpfb.register()
-from mpfb.services.humanservice import HumanService
-from mpfb.services.targetservice import TargetService
+import addon_utils, importlib
+# Install as a genuine Blender extension namespace; MPFB 2.x requires this.
+bpy.context.preferences.extensions.repos.new(name='Bastion MPFB source',module='bastion_local',custom_directory=str(source/'src'))
+package='bl_ext.bastion_local.mpfb'
+addon_utils.enable(package,default_set=True,persistent=True)
+assert package in bpy.context.preferences.addons,'MPFB extension did not initialize'
+HumanService=importlib.import_module(package+'.services.humanservice').HumanService
+TargetService=importlib.import_module(package+'.services.targetservice').TargetService
 macro=TargetService.get_default_macro_info_dict()
 macro.update(gender=1.0,age=.42,muscle=.80,weight=.58,height=.65,proportions=.55)
 macro['race']={'caucasian':1.0,'african':0.0,'asian':0.0}

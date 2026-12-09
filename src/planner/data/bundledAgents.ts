@@ -1,16 +1,16 @@
-import marketAnalystRaw from '../../agents_bundle/gamestudio-subagents/agents/market_analyst.md?raw';
-import masterOrchestratorRaw from '../../agents_bundle/gamestudio-subagents/agents/master_orchestrator.md?raw';
-import producerAgentRaw from '../../agents_bundle/gamestudio-subagents/agents/producer_agent.md?raw';
-import srGameDesignerRaw from '../../agents_bundle/gamestudio-subagents/agents/sr_game_designer.md?raw';
-import gameFeelRaw from '../../agents_bundle/gamestudio-subagents/agents/game_feel_developer.md?raw';
-import uiUxAgentRaw from '../../agents_bundle/gamestudio-subagents/agents/ui_ux_agent.md?raw';
-import mechanicsDevRaw from '../../agents_bundle/gamestudio-subagents/agents/mechanics_developer.md?raw';
-import dataScientistRaw from '../../agents_bundle/gamestudio-subagents/agents/data_scientist.md?raw';
-import qaAgentRaw from '../../agents_bundle/gamestudio-subagents/agents/qa_agent.md?raw';
-import codexSkillRaw from '../../agents_bundle/codex-gamestudio-skill/SKILL.md?raw';
-import uiUxAuditRaw from '../../agents_bundle/codex-gamestudio-skill/references/ui-ux-audit.md?raw';
-import economyLiveopsRaw from '../../agents_bundle/codex-gamestudio-skill/references/economy-liveops.md?raw';
-import productionDesignRaw from '../../agents_bundle/codex-gamestudio-skill/references/production-design.md?raw';
+import marketAnalystRaw from '../../../agents_bundle/gamestudio-subagents/agents/market_analyst.md?raw';
+import masterOrchestratorRaw from '../../../agents_bundle/gamestudio-subagents/agents/master_orchestrator.md?raw';
+import producerAgentRaw from '../../../agents_bundle/gamestudio-subagents/agents/producer_agent.md?raw';
+import srGameDesignerRaw from '../../../agents_bundle/gamestudio-subagents/agents/sr_game_designer.md?raw';
+import gameFeelRaw from '../../../agents_bundle/gamestudio-subagents/agents/game_feel_developer.md?raw';
+import uiUxAgentRaw from '../../../agents_bundle/gamestudio-subagents/agents/ui_ux_agent.md?raw';
+import mechanicsDevRaw from '../../../agents_bundle/gamestudio-subagents/agents/mechanics_developer.md?raw';
+import dataScientistRaw from '../../../agents_bundle/gamestudio-subagents/agents/data_scientist.md?raw';
+import qaAgentRaw from '../../../agents_bundle/gamestudio-subagents/agents/qa_agent.md?raw';
+import codexSkillRaw from '../../../agents_bundle/codex-gamestudio-skill/SKILL.md?raw';
+import uiUxAuditRaw from '../../../agents_bundle/codex-gamestudio-skill/references/ui-ux-audit.md?raw';
+import economyLiveopsRaw from '../../../agents_bundle/codex-gamestudio-skill/references/economy-liveops.md?raw';
+import productionDesignRaw from '../../../agents_bundle/codex-gamestudio-skill/references/production-design.md?raw';
 
 import type { AgentProfile } from '../types';
 

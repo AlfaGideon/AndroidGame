@@ -1,4 +1,4 @@
-name: Build GameDev Agent Studio APK
+name: Build Bastion Chronicles Android APK
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & Build Web + Sync Capacitor Android
+      - name: Install dependencies & Build 3D Game + Sync Capacitor Android
         run: |
           npm ci
           npm run build
@@ -40,30 +40,35 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK for easy installation
+      - name: Rename Game APK for installation
         run: |
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/GameDev-Agent-Studio-v2.0-PRO.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk
           ls -lh apk-output/
 
-      - name: Upload APK Artifact
+      - name: Upload Game APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GameDev-Agent-Studio-PRO-APK
-          path: apk-output/GameDev-Agent-Studio-v2.0-PRO.apk
+          name: Bastion-Chronicles-RPG-APK
+          path: apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk
           if-no-files-found: error
 
-      - name: Publish GitHub Release with direct APK link
+      - name: Publish GitHub Release with direct Game APK link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: planner-apk-v2.0
-          name: "GameDev Agent Studio v2.0 PRO APK (Мульти-жанровый конструктор игр)"
+          tag_name: bastion-game-apk-v1.0
+          name: "Bastion Chronicles: Idle Tactical RPG — Android Game APK v1.0"
           body: |
-            Обновлённый модульный мульти-жанровый планировщик мобильных игр v2.0 PRO:
-            - Свободное смешивание 1–6+ жанров из полного каталога (29+ жанров по 8 категориям: Idle RPG, Action RPG, Тактика, 4X/База, Tower Defense, Auto-Battler, Рогалики, Карточные/Кубиковые, Выживание и Крафт, Симуляторы, Шутеры, Пазлы, Физика + ввод любых своих поджанров).
-            - Более 110+ выбираемых модулей (Сеттинги, Камера, Управление, Боёвка и Стихии, Прокачка, Классы, Шмот, Престиж, Цитадель, Лут с гарантом, Арт, Звук, UI/UX и Джус) с возможностью добавлять свои варианты в каждый блок.
-            - Автоматическая сборка полного `GAME_PLAN.md` для последующей генерации игры в APK.
-          files: apk-output/GameDev-Agent-Studio-v2.0-PRO.apk
+            Полноценная мобильная 3D-игра **«Bastion Chronicles: Idle Tactical RPG»**, собранная строго по спецификации `GAME_PLAN_Bastion_Chronicles_Idle_Tactical_RPG.md`!
+
+            ### Что реализовано в APK:
+            - **Three.js Stylized 3D арена (60 FPS)** с переключением ракурсов камеры (2.5D Изометрия / Сверху / Близко), скоростью боя `x1 / x2 / x3`, крепостной баллистой, стихийными реакциями (`Таяние`, `Сверхпроводимость`, `Токсичный взрыв`), призывом турелей, Золотым Гоблином и многофазными Боссами с телеграфией атак на 50% HP.
+            - **Отряд из 6 уникальных героев** (Ратибор, Велеслава, гоблин-инженер Жорж, Морана, Люмина, Яромир), сетка строя 2×3 (Авангард и Тыл), экипировка 5 редкостей (`Common -> Mythic`), сундуки с честным гарантом Pity 10 и перековкой у Кузнеца.
+            - **Тактический Рюкзак Рун 4×4** со слиянием (`Merge ★1 -> ★5`), бонусами соседства и секретными рецептами Эволюции.
+            - **Цитадель с NPC-мастерами**, расчисткой 12 участков территории острова, Древом Талантов, фоновыми Экспедициями, Алтарём Престижа (Камни Вечности), картой событий с бросками кубика `D20`, Башней Испытаний, Бестиарием, Квестами, Сезонным Пропуском и честным расчётом Офлайн-сундука добычи!
+
+            Скачайте файл `Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk` ниже и установите на смартфон (поверх прошлой сборки он ставится как отдельное приложение `com.alfagideon.bastionchronicles`).
+          files: apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

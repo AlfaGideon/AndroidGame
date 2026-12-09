@@ -1,34 +1,64 @@
 export type ElementType = 'fire' | 'ice' | 'lightning' | 'poison' | 'arcane';
-export type HeroRole = 'tank' | 'dps' | 'support' | 'control' | 'summoner';
+export type HeroStanceId =
+  | 'bastion_guard'
+  | 'frost_arcanist'
+  | 'goblin_machinist'
+  | 'shadow_reaper'
+  | 'thunder_warlord';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary' | 'mythic';
 export type EquipSlot = 'weapon' | 'armor' | 'amulet' | 'ring';
 
-export interface HeroDefinition {
-  id: string;
+export interface HeroStanceDefinition {
+  id: HeroStanceId;
   name: string;
   title: string;
-  role: HeroRole;
   element: ElementType;
   colorHex: string;
-  baseHp: number;
-  baseAtk: number;
+  shape: 'knight' | 'mage' | 'berserker';
+  hpMultiplier: number;
+  atkMultiplier: number;
   attackSpeed: number; // attacks per second
   range: number;
+  moveSpeed: number;
+  activeSkillName: string;
+  activeSkillDesc: string;
+  activeCooldown: number;
   ultName: string;
   ultDesc: string;
   ultCooldown: number;
+  passiveDesc: string;
+  lore: string;
+}
+
+export interface CompanionPetDef {
+  id: string;
+  name: string;
+  element: ElementType;
+  emoji: string;
+  colorHex: string;
+  atkRatio: number; // % of hero ATK
+  attackSpeed: number;
+  passiveBonusLabel: string;
   lore: string;
   unlockStage: number;
   unlockGemsCost: number;
 }
 
-export interface HeroSaveState {
-  id: string;
-  unlocked: boolean;
+export interface SingleHeroState {
+  customName: string;
   level: number;
-  stars: number; // 1..5
-  gridSlot: number | null; // 0..5 (Front row: 0,1,2 | Back row: 3,4,5) or null if bench/expedition
+  rankStars: number; // 1..10 Ascension Star Ranks
+  activeStance: HeroStanceId;
+  statPointsAvailable: number;
+  allocatedStats: {
+    might: number; // +ATK & Crit Mult
+    vitality: number; // +MaxHP & Regen
+    agility: number; // +Attack Speed & Crit Chance
+    wisdom: number; // +Skill/Reaction Power & Cooldown Speed
+  };
   equippedIds: Partial<Record<EquipSlot, string>>;
+  activePetId: string | null;
+  unlockedPetIds: string[];
 }
 
 export interface EquipmentAffix {
@@ -43,11 +73,11 @@ export interface EquipmentItem {
   slot: EquipSlot;
   rarity: Rarity;
   tier: number;
+  upgradeLevel: number; // +0..+15 smithing enhancement!
   element: ElementType;
   baseAtk: number;
   baseHp: number;
   affixes: EquipmentAffix[];
-  evolved?: boolean;
 }
 
 export interface GridRelic {
@@ -104,7 +134,14 @@ export interface BiomeDefinition {
   loreIntro: string;
 }
 
-export type EnemyArchetype = 'swarm' | 'shield_tank' | 'sniper' | 'healer' | 'kamikaze' | 'boss' | 'golden_goblin';
+export type EnemyArchetype =
+  | 'swarm'
+  | 'shield_tank'
+  | 'sniper'
+  | 'healer'
+  | 'kamikaze'
+  | 'boss'
+  | 'golden_goblin';
 export type EliteAffix = 'vampiric' | 'haste' | 'armored' | 'splitter';
 
 export interface EnemyBlueprint {
@@ -120,12 +157,14 @@ export interface EnemyBlueprint {
   lore: string;
 }
 
-export interface PathNodeChoice {
+export type MapNodeType = 'combat' | 'elite_hunt' | 'goblin_bazaar' | 'campfire_shrine' | 'dnd_event';
+
+export interface BranchingNodeOption {
   id: string;
-  type: 'battle' | 'elite' | 'merchant' | 'event_dnd' | 'shrine' | 'boss';
+  type: MapNodeType;
   title: string;
-  subtitle: string;
-  rewardHint: string;
+  desc: string;
+  rewardText: string;
 }
 
 export interface DndEventDef {
@@ -146,7 +185,6 @@ export interface ExpeditionMissionState {
   id: string;
   title: string;
   durationSec: number;
-  heroId: string | null;
   startedAt: number | null;
   rewardGold: number;
   rewardEssence: number;
@@ -160,6 +198,16 @@ export interface QuestDef {
   statKey: 'enemiesKilled' | 'mergesDone' | 'bossesDefeated' | 'stagesCleared' | 'chestsOpened';
   rewardGems: number;
   rewardSeasonXp: number;
+}
+
+export interface RunCardBuff {
+  id: string;
+  name: string;
+  desc: string;
+  atkBonusPct?: number;
+  hpBonusPct?: number;
+  critBonusPct?: number;
+  lifestealPct?: number;
 }
 
 export interface GameSaveData {
@@ -180,8 +228,11 @@ export interface GameSaveData {
   heatCurseLevel: number; // 0..5 (+reward multiplier, +enemy power)
   territoryPlotsUnlocked: number; // 1..12 expandable island plots
 
-  // Heroes & Formation (2x3 Tactical Grid)
-  heroes: HeroSaveState[];
+  // Single Protagonist Hero!
+  hero: SingleHeroState;
+
+  // Roguelike Run Perks / Cards collected during current run
+  activeRunCards: string[];
 
   // Backpack 4x4 Synergy & Merge Grid
   backpackRelics: GridRelic[];
@@ -217,7 +268,7 @@ export interface GameSaveData {
   discoveredRelicIds: string[];
   claimedCodexIds: string[];
 
-  // Expeditions
+  // Guild Mercenary Expeditions
   expeditions: ExpeditionMissionState[];
 
   // Settings
@@ -228,6 +279,6 @@ export interface GameSaveData {
     screenShakeEnabled: boolean;
     cameraAngle: 'iso' | 'topdown' | 'arena';
     battleSpeed: 1 | 2 | 3;
-    autoUlt: boolean;
+    autoCastSkills: boolean;
   };
 }

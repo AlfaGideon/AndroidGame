@@ -43,32 +43,34 @@ jobs:
       - name: Rename Game APK for installation
         run: |
           mkdir -p apk-output
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v2.0.apk
           ls -lh apk-output/
 
       - name: Upload Game APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Bastion-Chronicles-RPG-APK
-          path: apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk
+          path: apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v2.0.apk
           if-no-files-found: error
 
       - name: Publish GitHub Release with direct Game APK link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: bastion-game-apk-v1.0
-          name: "Bastion Chronicles: Idle Tactical RPG — Android Game APK v1.0"
+          tag_name: bastion-game-apk-v2.0
+          name: "Bastion Chronicles: Idle Tactical RPG — Android Game APK v2.0"
           body: |
             Полноценная мобильная 3D-игра **«Bastion Chronicles: Idle Tactical RPG»**, собранная строго по спецификации `GAME_PLAN_Bastion_Chronicles_Idle_Tactical_RPG.md`!
 
-            ### Что реализовано в APK:
-            - **Three.js Stylized 3D арена (60 FPS)** с переключением ракурсов камеры (2.5D Изометрия / Сверху / Близко), скоростью боя `x1 / x2 / x3`, крепостной баллистой, стихийными реакциями (`Таяние`, `Сверхпроводимость`, `Токсичный взрыв`), призывом турелей, Золотым Гоблином и многофазными Боссами с телеграфией атак на 50% HP.
-            - **Отряд из 6 уникальных героев** (Ратибор, Велеслава, гоблин-инженер Жорж, Морана, Люмина, Яромир), сетка строя 2×3 (Авангард и Тыл), экипировка 5 редкостей (`Common -> Mythic`), сундуки с честным гарантом Pity 10 и перековкой у Кузнеца.
+            ### Что реализовано в APK (v2.0 — Одиночный Герой):
+            - **Один герой на поле боя!** Вкладка «Отряд» переделана во вкладку «Герой»: качаем только одного персонажа — уровень, звёзды возвышения ★1–★10, 5 переключаемых боевых стоек (Страж Бастиона, Архимаг, Мастер Механизмов, Тень Клинка, Громовержец), распределение очков характеристик (Мощь / Живучесть / Ловкость / Мудрость) и питомца-фамильяра. Статы героя обновляются в бою в реальном времени без сброса волны.
+            - **Three.js Stylized 3D арена (60 FPS)** с ручным управлением: Рывок с неуязвимостью (уклонение от удара босса!), активный навык и ультимейт, авто-каст, ракурсы камеры (2.5D Изометрия / Сверху / Близко), скорость боя `x1 / x2 / x3`, крепостная баллиста, стихийные реакции (`Таяние`, `Сверхпроводимость`, `Токсичный взрыв`), турели инженера, Золотой Гоблин и многофазные Боссы с телеграфией атак на 50% HP. Арена не сбрасывается при переключении вкладок!
+            - **Кузница героя:** заточка экипировки +1..+15, перековка аффиксов, сравнение статов (Δ ATK / Δ HP), разбор в золото и эссенции, сундуки с честным гарантом Pity 10.
+            - **Развилка Пути (Slay-the-Spire):** 3 выбора после стадий — Элитный Охотник (бонусная элитная волна + Карта похода), Гоблинский Базар (торговля), Костёр-Алтарь (+очки характеристик) и Событие D20 с проверкой Мудрости/Мощи героя.
             - **Тактический Рюкзак Рун 4×4** со слиянием (`Merge ★1 -> ★5`), бонусами соседства и секретными рецептами Эволюции.
-            - **Цитадель с NPC-мастерами**, расчисткой 12 участков территории острова, Древом Талантов, фоновыми Экспедициями, Алтарём Престижа (Камни Вечности), картой событий с бросками кубика `D20`, Башней Испытаний, Бестиарием, Квестами, Сезонным Пропуском и честным расчётом Офлайн-сундука добычи!
+            - **Цитадель с NPC-мастерами**, сетка расчистки 12 участков территории острова, Древо Талантов, фоновые Экспедиции, Алтарь Престижа (Камни Вечности), Башня Испытаний, полный Кодекс врагов и рун с наградами, Квесты, Сезонный Пропуск и честный расчёт Офлайн-сундука добычи!
 
-            Скачайте файл `Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk` ниже и установите на смартфон (поверх прошлой сборки он ставится как отдельное приложение `com.alfagideon.bastionchronicles`).
-          files: apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v1.0.apk
+            Скачайте файл `Bastion-Chronicles-Idle-Tactical-RPG-v2.0.apk` ниже и установите на смартфон (поверх прошлой сборки он ставится как отдельное приложение `com.alfagideon.bastionchronicles`).
+          files: apk-output/Bastion-Chronicles-Idle-Tactical-RPG-v2.0.apk
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

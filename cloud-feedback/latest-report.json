@@ -3,12 +3,1732 @@
   "objects": [
     {
       "name": "Bogatyr anatomical base MPFB",
-      "vertices": 214050,
-      "edges": 428096,
-      "triangles": 428096,
+      "vertices": 53514,
+      "edges": 107024,
+      "triangles": 107024,
       "materials": [
         "Neutral clay anatomical study",
         "Fitted training shorts"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted mail tunic and sleeves",
+      "vertices": 21124,
+      "edges": 42248,
+      "triangles": 42248,
+      "materials": [
+        "Riveted chainmail"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted dark wool trousers",
+      "vertices": 15450,
+      "edges": 30880,
+      "triangles": 30880,
+      "materials": [
+        "Dark seams"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted leather boots",
+      "vertices": 19980,
+      "edges": 39952,
+      "triangles": 39952,
+      "materials": [
+        "Brown leather"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Finger weighted leather gloves",
+      "vertices": 24384,
+      "edges": 48768,
+      "triangles": 48768,
+      "materials": [
+        "Brown leather"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted chestnut hair",
+      "vertices": 7702,
+      "edges": 15392,
+      "triangles": 15392,
+      "materials": [
+        "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Short fitted beard",
+      "vertices": 9320,
+      "edges": 18640,
+      "triangles": 18640,
+      "materials": [
+        "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Sclera.L",
+      "vertices": 482,
+      "edges": 992,
+      "triangles": 960,
+      "materials": [
+        "Eye ivory.L"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Iris.L",
+      "vertices": 482,
+      "edges": 992,
+      "triangles": 960,
+      "materials": [
+        "Grey green iris.L"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Pupil.L",
+      "vertices": 266,
+      "edges": 552,
+      "triangles": 528,
+      "materials": [
+        "Dark seams"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Eyebrow.L",
+      "vertices": 32,
+      "edges": 48,
+      "triangles": 60,
+      "materials": [
+        "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Sclera.R",
+      "vertices": 482,
+      "edges": 992,
+      "triangles": 960,
+      "materials": [
+        "Eye ivory.R"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Iris.R",
+      "vertices": 482,
+      "edges": 992,
+      "triangles": 960,
+      "materials": [
+        "Grey green iris.R"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Pupil.R",
+      "vertices": 266,
+      "edges": 552,
+      "triangles": 528,
+      "materials": [
+        "Dark seams"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Eyebrow.R",
+      "vertices": 32,
+      "edges": 48,
+      "triangles": 60,
+      "materials": [
+        "Chestnut hair and beard"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.001",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.001",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.002",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.002",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.003",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.003",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.004",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.004",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.005",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.005",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.006",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.006",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.007",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.007",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.008",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.008",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.009",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.009",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.010",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.010",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.011",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.011",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.012",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.012",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.013",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.013",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.014",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.014",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.015",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.015",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.016",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.016",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.017",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.017",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.018",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.018",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.019",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.019",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.020",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.020",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.021",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.021",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.022",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.022",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.023",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.023",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.024",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.024",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.025",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.025",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.026",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.026",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.027",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.027",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.028",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.028",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.029",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.029",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.030",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.030",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.031",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.031",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.032",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.032",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.033",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.033",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.034",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.034",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.035",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.035",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.036",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.036",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.037",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.037",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.038",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.038",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.039",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.039",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.040",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.040",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.041",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.041",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.042",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.042",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.043",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.043",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.044",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.044",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.045",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.045",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.046",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.046",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.047",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.047",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.048",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.048",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.049",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.049",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.050",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.050",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.051",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.051",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.052",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.052",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.053",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.053",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.054",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.054",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.055",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.055",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.056",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.056",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.057",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.057",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.058",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.058",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.059",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.059",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.060",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.060",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.061",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.061",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.062",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.062",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.063",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.063",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.064",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.064",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.065",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.065",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.066",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.066",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.067",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.067",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.068",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.068",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.069",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.069",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.070",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.070",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.071",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.071",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.072",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.072",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.073",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.073",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted lamellar chest plate.074",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Lamellar rivet.074",
+      "vertices": 62,
+      "edges": 132,
+      "triangles": 120,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted leather belt",
+      "vertices": 192,
+      "edges": 384,
+      "triangles": 384,
+      "materials": [
+        "Brown leather"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Brass belt buckle",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Belt pouch",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Brown leather"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Pouch flap",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Brown leather"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Fitted conical helmet",
+      "vertices": 384,
+      "edges": 768,
+      "triangles": 768,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Helmet brass brow",
+      "vertices": 192,
+      "edges": 384,
+      "triangles": 384,
+      "materials": [
+        "Aged brass"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Helmet nasal guard",
+      "vertices": 56,
+      "edges": 108,
+      "triangles": 108,
+      "materials": [
+        "Tempered dark steel"
+      ],
+      "armature": true
+    },
+    {
+      "name": "Crimson fitted cloak",
+      "vertices": 1353,
+      "edges": 2632,
+      "triangles": 2560,
+      "materials": [
+        "Crimson wool"
       ],
       "armature": true
     }
@@ -18,15 +1738,15 @@
     "Finger grip test",
     "Knee flexion test"
   ],
-  "bones": 163,
-  "totalEdges": 428096,
+  "bones": 166,
+  "totalEdges": 330672,
   "edgeLimit": 600000,
   "exports": [
     {
-      "file": "body-detail.glb",
-      "bytes": 16579848,
+      "file": "bogatyr-dressed.glb",
+      "bytes": 12289936,
       "skinJoints": [
-        163
+        166
       ],
       "animations": [
         "Elbow flexion test",
@@ -36,48 +1756,24 @@
       "allPrimitivesWeighted": true,
       "alphaModes": [
         "OPAQUE",
-        "OPAQUE"
-      ]
-    },
-    {
-      "file": "body-fitting-guide.glb",
-      "bytes": 3844112,
-      "skinJoints": [
-        163
-      ],
-      "animations": [
-        "Elbow flexion test",
-        "Finger grip test",
-        "Knee flexion test"
-      ],
-      "allPrimitivesWeighted": true,
-      "alphaModes": [
-        "BLEND",
-        "OPAQUE"
-      ]
-    },
-    {
-      "file": "body-mobile.glb",
-      "bytes": 3844076,
-      "skinJoints": [
-        163
-      ],
-      "animations": [
-        "Elbow flexion test",
-        "Finger grip test",
-        "Knee flexion test"
-      ],
-      "allPrimitivesWeighted": true,
-      "alphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
         "OPAQUE",
         "OPAQUE"
       ]
     },
     {
       "file": "model.glb",
-      "bytes": 16579848,
+      "bytes": 12289936,
       "skinJoints": [
-        163
+        166
       ],
       "animations": [
         "Elbow flexion test",
@@ -86,6 +1782,16 @@
       ],
       "allPrimitivesWeighted": true,
       "alphaModes": [
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
+        "OPAQUE",
         "OPAQUE",
         "OPAQUE"
       ]

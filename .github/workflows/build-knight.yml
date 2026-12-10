@@ -1,0 +1,98 @@
+name: build-knight
+
+on:
+  workflow_dispatch:
+    inputs:
+      height:
+        description: "Knight height in meters"
+        required: false
+        default: "1.2"
+      samples:
+        description: "Cycles samples per preview render"
+        required: false
+        default: "32"
+  push:
+    paths:
+      - "tools/blender/**"
+      - ".github/workflows/build-knight.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-knight
+  cancel-in-progress: true
+
+env:
+  BLENDER_VERSION: 4.2.11
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            libxi6 libxxf86vm1 libxfixes3 libxrender1 libxrandr2 \
+            libxinerama1 libxcursor1 libgl1 libglu1-mesa libsm6 libice6 \
+            libxkbcommon0 libegl1 xz-utils
+          curl -fsSL -o "$RUNNER_TEMP/blender.tar.xz" \
+            "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-${BLENDER_VERSION}-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Blender version
+        run: blender --version | head -n 3
+
+      - name: Build chibi knight
+        run: |
+          set -euo pipefail
+          blender -b --factory-startup --python tools/blender/knight.py -- \
+            --out dist \
+            --height "${{ inputs.height || '1.2' }}" \
+            --samples "${{ inputs.samples || '32' }}"
+
+      - name: Build report
+        run: |
+          cat dist/report.txt
+          {
+            echo "### Chibi knight build"
+            echo '```'
+            cat dist/report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload model and previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: knight-model
+          path: dist/
+          if-no-files-found: error
+
+      - name: Commit model back to repo
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          mkdir -p assets/models/preview
+          cp dist/knight.glb assets/models/knight.glb
+          cp dist/knight.blend assets/models/knight.blend
+          cp dist/preview_*.png assets/models/preview/ 2>/dev/null || true
+          cp dist/pose_*.png assets/models/preview/ 2>/dev/null || true
+          cp dist/report.txt assets/models/report.txt
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models
+          if git diff --cached --quiet; then
+            echo "No asset changes"
+            exit 0
+          fi
+          git commit -m "chore(model): rebuild chibi knight [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
